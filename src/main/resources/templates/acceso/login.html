@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/plantilla :: pagina(~{::section})}">
+<body>
+<section class="col-md-4 mx-auto">
+    <h3>Iniciar sesión</h3>
+    <div class="alert alert-danger" th:if="${param.error}">Datos incorrectos o cuenta inactiva</div>
+    <div class="alert alert-success" th:if="${param.salida}">Sesión cerrada</div>
+    <form th:action="@{/login}" method="post">
+        <input name="username" class="form-control mb-2" placeholder="Usuario" required>
+        <input type="password" name="password" class="form-control mb-2" placeholder="Contraseña" required>
+        <button class="btn btn-primary w-100">Entrar</button>
+    </form>
+</section>
+</body>
+</html>
