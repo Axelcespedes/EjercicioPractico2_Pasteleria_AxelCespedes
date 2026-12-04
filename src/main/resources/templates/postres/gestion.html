@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/plantilla :: pagina(~{::section})}">
+<body>
+<section>
+    <div class="alert alert-info" th:if="${mensaje}" th:text="${mensaje}"></div>
+
+    <form th:action="@{/postres/guardar}" th:object="${postre}" method="post" class="row g-2 mb-4">
+        <input type="hidden" th:field="*{idPostre}">
+        <div class="col-md-4">
+            <select class="form-select" th:field="*{categoria}" required>
+                <option value="">Categoría...</option>
+                <option th:each="opcion : ${categorias}" th:value="${opcion.idCategoria}" th:text="${opcion.nombre}"></option>
+            </select>
+        </div>
+        <div class="col-md-4"><input class="form-control" th:field="*{nombre}" placeholder="Nombre" maxlength="60" required></div>
+        <div class="col-md-4"><input class="form-control" th:field="*{descripcion}" placeholder="Descripción" maxlength="200"></div>
+        <div class="col-md-3"><input type="number" step="0.01" min="0.01" class="form-control" th:field="*{precio}" placeholder="Precio" required></div>
+        <div class="col-md-3"><input type="number" min="0" class="form-control" th:field="*{existencias}" placeholder="Existencias" required></div>
+        <div class="col-md-3"><input type="checkbox" class="form-check-input" th:field="*{activo}"> Activo</div>
+        <div class="col-md-3"><button class="btn btn-success">Guardar</button></div>
+    </form>
+
+    <table class="table table-striped">
+        <tr><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Existencias</th><th>Acciones</th></tr>
+        <tr th:each="item : ${postres}">
+            <td th:text="${item.nombre}"></td>
+            <td th:text="${item.categoria.nombre}"></td>
+            <td th:text="'₡' + ${item.precio}"></td>
+            <td th:text="${item.existencias}"></td>
+            <td>
+                <a class="btn btn-warning btn-sm" th:href="@{/postres/editar/{id}(id=${item.idPostre})}">Editar</a>
+                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                        th:attr="data-bs-target='#borrar' + ${item.idPostre}">Eliminar</button>
+                <div class="modal fade" tabindex="-1" th:id="'borrar' + ${item.idPostre}">
+                    <div class="modal-dialog"><div class="modal-content">
+                        <div class="modal-body" th:text="'¿Eliminar ' + ${item.nombre} + '?'"></div>
+                        <form class="modal-footer" th:action="@{/postres/eliminar}" method="post">
+                            <input type="hidden" name="idPostre" th:value="${item.idPostre}">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button class="btn btn-danger">Eliminar</button>
+                        </form>
+                    </div></div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</section>
+</body>
+</html>
