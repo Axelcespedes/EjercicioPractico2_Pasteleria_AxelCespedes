@@ -1,0 +1,71 @@
+:root {
+    --rosa: #f8d7da;
+    --rosa-claro: #fff0f3;
+    --crema: #fff8f0;
+    --chocolate: #6f4e37;
+    --chocolate-oscuro: #4a3324;
+}
+
+body {
+    background: var(--crema);
+    color: var(--chocolate-oscuro);
+}
+
+.encabezado-pasteleria {
+    background: var(--rosa);
+    border-bottom: 3px solid var(--chocolate);
+}
+
+.encabezado-pasteleria h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--chocolate-oscuro);
+    margin: 0;
+}
+
+.barra-pasteleria {
+    background: var(--chocolate);
+}
+
+.barra-pasteleria .nav-link:hover {
+    color: var(--rosa);
+}
+
+.pie-pasteleria {
+    background: var(--chocolate);
+    color: var(--crema);
+}
+
+.pie-pasteleria p {
+    margin: 0;
+}
+
+.hero-promo {
+    background: linear-gradient(135deg, var(--rosa-claro), var(--rosa));
+}
+
+.card {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(74, 51, 36, 0.12);
+    transition: transform 0.15s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.btn-chocolate {
+    background: var(--chocolate);
+    border-color: var(--chocolate);
+    color: #fff;
+}
+
+.btn-chocolate:hover {
+    background: var(--chocolate-oscuro);
+    border-color: var(--chocolate-oscuro);
+    color: #fff;
+}
+
+.table thead {
+    background: var(--rosa);
+}

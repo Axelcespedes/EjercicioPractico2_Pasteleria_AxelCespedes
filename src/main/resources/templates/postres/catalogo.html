@@ -12,7 +12,7 @@
                 <p th:text="'₡' + ${item.precio} + ' · Disponibles: ' + ${item.existencias}"></p>
                 <form sec:authorize="hasRole('CLIENTE')" th:action="@{/carrito/agregar}" method="post">
                     <input type="hidden" name="idPostre" th:value="${item.idPostre}">
-                    <button class="btn btn-success" th:disabled="${item.existencias == 0}">Agregar</button>
+                <button class="btn btn-chocolate" th:disabled="${item.existencias == 0}">Agregar</button>
                 </form>
             </div></div>
         </div>

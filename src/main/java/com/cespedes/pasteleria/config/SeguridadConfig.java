@@ -19,14 +19,14 @@ public class SeguridadConfig {
     public SecurityFilterChain filtroSeguridad(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(reglas -> reglas
                 .requestMatchers("/", "/postres/catalogo", "/consultas/postres",
-                        "/registro/**", "/login", "/acceso-denegado", "/error").permitAll()
+                        "/registro/**", "/login", "/acceso-denegado", "/error", "/css/**").permitAll()
                 .requestMatchers("/carrito/**", "/pedidos/mis-pedidos").hasRole("CLIENTE")
                 .requestMatchers("/postres/**", "/categorias/**", "/usuarios/**",
                         "/consultas/reporte").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .formLogin(formulario -> formulario
                 .loginPage("/login")
-                .defaultSuccessUrl("/consultas/postres", true)
+                .defaultSuccessUrl("/", true)
                 .permitAll())
             .logout(salida -> salida.logoutSuccessUrl("/login?salida").permitAll())
             .exceptionHandling(errores -> errores.accessDeniedPage("/acceso-denegado"));

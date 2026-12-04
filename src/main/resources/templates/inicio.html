@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/plantilla :: pagina(~{::section})}">
+<body>
+<section>
+    <div class="p-5 mb-4 rounded-3 text-center hero-promo">
+        <span class="badge bg-danger mb-2" th:text="#{inicio.promo.etiqueta}"></span>
+        <h2 th:text="#{inicio.promo.titulo}"></h2>
+        <p class="lead" th:text="#{inicio.promo.texto}"></p>
+        <a class="btn btn-lg btn-chocolate"
+            th:href="@{/postres/catalogo}" th:text="#{inicio.promo.boton}"></a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 th:text="#{inicio.horario.titulo}"></h5>
+                <p class="mb-1" th:text="#{inicio.horario.semana}"></p>
+                <p th:text="#{inicio.horario.sabado}"></p>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 th:text="#{inicio.especialidades.titulo}"></h5>
+                <ul class="mb-0">
+                    <li th:text="#{inicio.especialidades.uno}"></li>
+                    <li th:text="#{inicio.especialidades.dos}"></li>
+                    <li th:text="#{inicio.especialidades.tres}"></li>
+                </ul>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 th:text="#{inicio.ubicacion.titulo}"></h5>
+                <p th:text="#{inicio.ubicacion.texto}"></p>
+            </div></div>
+        </div>
+    </div>
+
+    <h4 class="mt-4" th:text="#{inicio.mapa.titulo}"></h4>
+    <div class="ratio ratio-21x9">
+        <iframe src="https://www.google.com/maps?q=San+Jose,+Costa+Rica&output=embed"
+                title="Ubicación de la pastelería" loading="lazy"></iframe>
+    </div>
+</section>
+</body>
+</html>
