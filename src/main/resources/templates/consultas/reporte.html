@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/plantilla :: pagina(~{::section})}">
+<body>
+<section>
+    <h4>Reporte de ventas por postre</h4>
+    <form th:action="@{/consultas/reporte}" method="get" class="d-flex gap-2 mb-3">
+        <input name="texto" class="form-control" placeholder="Nombre del postre (vacío = todos)">
+        <button class="btn btn-primary">Consultar</button>
+    </form>
+    <table class="table table-striped">
+        <tr><th>Postre</th><th>Unidades</th><th>Monto</th></tr>
+        <tr th:each="venta : ${ventas}">
+            <td th:text="${venta.nombre}"></td>
+            <td th:text="${venta.unidades}"></td>
+            <td th:text="'₡' + ${venta.monto}"></td>
+        </tr>
+    </table>
+    <p th:if="${#lists.isEmpty(ventas)}">Todavía no hay ventas.</p>
+</section>
+</body>
+</html>
