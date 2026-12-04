@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/plantilla :: pagina(~{::section})}">
+<body>
+<section class="col-md-6 mx-auto">
+    <h3>Registro</h3>
+    <div class="alert alert-info" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="alert alert-danger" th:if="${aviso}" th:text="${aviso}"></div>
+    <form th:action="@{/registro}" th:object="${solicitud}" method="post">
+        <input class="form-control" th:field="*{username}" placeholder="Usuario">
+        <small class="text-danger d-block mb-2" th:errors="*{username}"></small>
+        <input type="password" class="form-control" th:field="*{password}" placeholder="Contraseña">
+        <small class="text-danger d-block mb-2" th:errors="*{password}"></small>
+        <input class="form-control" th:field="*{nombre}" placeholder="Nombre">
+        <small class="text-danger d-block mb-2" th:errors="*{nombre}"></small>
+        <input class="form-control" th:field="*{apellidos}" placeholder="Apellidos">
+        <small class="text-danger d-block mb-2" th:errors="*{apellidos}"></small>
+        <input type="email" class="form-control" th:field="*{correo}" placeholder="Correo">
+        <small class="text-danger d-block mb-2" th:errors="*{correo}"></small>
+        <button class="btn btn-success">Registrarme</button>
+        <a class="btn btn-link" th:href="@{/login}">Ir al login</a>
+    </form>
+</section>
+</body>
+</html>
