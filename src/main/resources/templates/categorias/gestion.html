@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/plantilla :: pagina(~{::section})}">
+<body>
+<section>
+    <div class="alert alert-info" th:if="${mensaje}" th:text="${mensaje}"></div>
+
+    <form th:action="@{/categorias/guardar}" th:object="${categoriaPostre}" method="post" class="row g-2 mb-4">
+        <input type="hidden" th:field="*{idCategoria}">
+        <div class="col-md-3"><input class="form-control" th:field="*{nombre}" placeholder="Nombre" maxlength="40" required></div>
+        <div class="col-md-5"><input class="form-control" th:field="*{descripcion}" placeholder="Descripción" maxlength="150"></div>
+        <div class="col-md-2 form-check"><input type="checkbox" class="form-check-input" th:field="*{activo}"> Activo</div>
+        <div class="col-md-2"><button class="btn btn-success">Guardar</button></div>
+    </form>
+
+    <table class="table table-striped">
+        <tr><th>Nombre</th><th>Descripción</th><th>Activo</th><th>Acciones</th></tr>
+        <tr th:each="categoria : ${categorias}">
+            <td th:text="${categoria.nombre}"></td>
+            <td th:text="${categoria.descripcion}"></td>
+            <td th:text="${categoria.activo} ? 'Sí' : 'No'"></td>
+            <td>
+                <a class="btn btn-warning btn-sm" th:href="@{/categorias/editar/{id}(id=${categoria.idCategoria})}">Editar</a>
+                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                        th:attr="data-bs-target='#modal' + ${categoria.idCategoria}">Eliminar</button>
+                <div class="modal fade" tabindex="-1" th:id="'modal' + ${categoria.idCategoria}">
+                    <div class="modal-dialog"><div class="modal-content">
+                        <div class="modal-body" th:text="'¿Eliminar ' + ${categoria.nombre} + '?'"></div>
+                        <form class="modal-footer" th:action="@{/categorias/eliminar}" method="post">
+                            <input type="hidden" name="idCategoria" th:value="${categoria.idCategoria}">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button class="btn btn-danger">Eliminar</button>
+                        </form>
+                    </div></div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</section>
+</body>
+</html>

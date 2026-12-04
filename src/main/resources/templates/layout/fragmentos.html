@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <header th:fragment="encabezado" class="py-3 text-center" style="background:#f8d7da">
+        <h1 th:text="#{header.titulo}"></h1>
+    </header>
+
+    <nav th:fragment="menu" class="navbar navbar-expand" style="background:#6f4e37" data-bs-theme="dark">
+        <div class="container navbar-nav">
+            <a class="nav-link" th:href="@{/}" th:text="#{nav.inicio}"></a>
+            <a class="nav-link" th:href="@{/categorias/}" th:text="#{nav.categorias}"></a>
+        </div>
+    </nav>
+
+    <footer th:fragment="pie" class="text-center py-3 mt-4">
+        <p th:text="#{footer.texto}"></p>
+    </footer>
+</body>
+</html>
