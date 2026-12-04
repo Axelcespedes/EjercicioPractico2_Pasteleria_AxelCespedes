@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/plantilla :: pagina(~{::section})}">
+<body>
+<section>
+    <div class="alert alert-info" th:if="${mensaje}" th:text="${mensaje}"></div>
+
+    <form th:if="${seleccionado}" th:action="@{/usuarios/guardar}" method="post" class="card card-body mb-4">
+        <h5 th:text="'Editando: ' + ${seleccionado.username}"></h5>
+        <input type="hidden" name="idUsuario" th:value="${seleccionado.idUsuario}">
+        <input name="nombre" class="form-control mb-2" th:value="${seleccionado.nombre}" maxlength="40" required>
+        <input name="apellidos" class="form-control mb-2" th:value="${seleccionado.apellidos}" maxlength="60" required>
+        <label><input type="checkbox" name="activo" value="true" th:checked="${seleccionado.activo}"> Activo</label>
+        <div class="my-2">
+            <label class="me-3" th:each="opcion : ${roles}">
+                <input type="checkbox" name="idRoles" th:value="${opcion.idRol}"
+                       th:checked="${seleccionado.roles.contains(opcion)}">
+                <span th:text="${opcion.nombre}"></span>
+            </label>
+        </div>
+        <button class="btn btn-success">Guardar</button>
+    </form>
+
+    <table class="table table-striped">
+        <tr><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Activo</th><th>Acciones</th></tr>
+        <tr th:each="cuenta : ${usuarios}">
+            <td th:text="${cuenta.username}"></td>
+            <td th:text="${cuenta.nombre} + ' ' + ${cuenta.apellidos}"></td>
+            <td th:text="${cuenta.correo}"></td>
+            <td th:text="${cuenta.activo} ? 'Sí' : 'No'"></td>
+            <td>
+                <a class="btn btn-warning btn-sm" th:href="@{/usuarios/editar/{id}(id=${cuenta.idUsuario})}">Editar</a>
+                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                        th:attr="data-bs-target='#quitar' + ${cuenta.idUsuario}">Eliminar</button>
+                <div class="modal fade" tabindex="-1" th:id="'quitar' + ${cuenta.idUsuario}">
+                    <div class="modal-dialog"><div class="modal-content">
+                        <div class="modal-body" th:text="'¿Eliminar a ' + ${cuenta.username} + '?'"></div>
+                        <form class="modal-footer" th:action="@{/usuarios/eliminar}" method="post">
+                            <input type="hidden" name="idUsuario" th:value="${cuenta.idUsuario}">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button class="btn btn-danger">Eliminar</button>
+                        </form>
+                    </div></div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</section>
+</body>
+</html>
