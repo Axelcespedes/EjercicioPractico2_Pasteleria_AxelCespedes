@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/plantilla :: pagina(~{::section})}">
+<body>
+<section>
+    <h3>Mi carrito</h3>
+    <div class="alert alert-info" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <table class="table">
+        <tr><th>Postre</th><th>Cantidad</th><th>Importe</th><th></th></tr>
+        <tr th:each="linea : ${lineas}">
+            <td th:text="${linea.postre.nombre}"></td>
+            <td>
+                <form th:action="@{/carrito/cambiar}" method="post" class="d-flex gap-2">
+                    <input type="hidden" name="idPostre" th:value="${linea.postre.idPostre}">
+                    <input type="number" name="cantidad" min="1" th:max="${linea.postre.existencias}"
+                           th:value="${linea.cantidad}" class="form-control w-25" required>
+                    <button class="btn btn-warning btn-sm">Cambiar</button>
+                </form>
+            </td>
+            <td th:text="'₡' + ${linea.importe}"></td>
+            <td>
+                <form th:action="@{/carrito/quitar}" method="post">
+                    <input type="hidden" name="idPostre" th:value="${linea.postre.idPostre}">
+                    <button class="btn btn-danger btn-sm">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+    <p th:text="'Subtotal: ₡' + ${resumen.subtotal}"></p>
+    <p th:text="'Impuesto: ₡' + ${resumen.impuesto}"></p>
+    <p th:text="'Envío: ₡' + ${resumen.envio}"></p>
+    <h4 th:text="'Total: ₡' + ${resumen.total}"></h4>
+    <form th:if="${!#lists.isEmpty(lineas)}" th:action="@{/carrito/confirmar}" method="post">
+        <button class="btn btn-success">Confirmar pedido</button>
+    </form>
+</section>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/plantilla :: pagina(~{::section})}">
+<body>
+<section>
+    <div class="alert alert-success" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="card card-body mb-4" th:if="${elegido}">
+        <h4 th:text="'Pedido #' + ${elegido.idPedido}"></h4>
+        <p th:each="detalle : ${elegido.detalles}"
+           th:text="${detalle.postre.nombre} + ' x ' + ${detalle.cantidad} + ' a ₡' + ${detalle.precioHistorico}"></p>
+        <p th:text="'Subtotal ₡' + ${elegido.subtotal} + ' · Impuesto ₡' + ${elegido.impuesto} + ' · Envío ₡' + ${elegido.envio}"></p>
+        <strong th:text="'Total: ₡' + ${elegido.total}"></strong>
+    </div>
+    <h3>Mis pedidos</h3>
+    <table class="table table-striped">
+        <tr><th>#</th><th>Fecha</th><th>Total</th><th>Estado</th><th></th></tr>
+        <tr th:each="orden : ${pedidos}">
+            <td th:text="${orden.idPedido}"></td>
+            <td th:text="${#temporals.format(orden.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="'₡' + ${orden.total}"></td>
+            <td th:text="${orden.estado}"></td>
+            <td><a th:href="@{/pedidos/mis-pedidos(idPedido=${orden.idPedido})}">Ver</a></td>
+        </tr>
+    </table>
+</section>
+</body>
+</html>

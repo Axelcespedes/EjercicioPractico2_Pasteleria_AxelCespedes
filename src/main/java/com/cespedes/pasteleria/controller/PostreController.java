@@ -52,6 +52,13 @@ public class PostreController {
         return "redirect:/postres/";
     }
 
+     @GetMapping("/catalogo")
+    public String mostrarCatalogo(Model model) {
+        model.addAttribute("postres", postreService.listarPostres().stream()
+                .filter(Postre::isActivo).toList());
+        return "postres/catalogo";
+    }
+
     @PostMapping("/eliminar")
     public String eliminarPostre(@RequestParam Integer idPostre, RedirectAttributes atributos) {
         try {

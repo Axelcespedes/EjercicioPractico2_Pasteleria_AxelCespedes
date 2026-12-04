@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/plantilla :: pagina(~{::section})}">
+<body>
+<section>
+    <h3>Catálogo</h3>
+    <div class="row g-3">
+        <div class="col-md-3" th:each="item : ${postres}">
+            <div class="card h-100"><div class="card-body">
+                <h5 th:text="${item.nombre}"></h5>
+                <p th:text="${item.descripcion}"></p>
+                <p th:text="'₡' + ${item.precio} + ' · Disponibles: ' + ${item.existencias}"></p>
+                <form sec:authorize="hasRole('CLIENTE')" th:action="@{/carrito/agregar}" method="post">
+                    <input type="hidden" name="idPostre" th:value="${item.idPostre}">
+                    <button class="btn btn-success" th:disabled="${item.existencias == 0}">Agregar</button>
+                </form>
+            </div></div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
